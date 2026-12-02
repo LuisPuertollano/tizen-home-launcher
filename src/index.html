@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Home</title>
+<style>
+@font-face{font-family:Outfit;font-weight:100 900;font-style:normal;src:url(fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;font-weight:100 900;font-style:normal;src:url(fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#1c1918;--amber:#d9b8a3;--ink:#efe9e4;--quiet:#9a97a8}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background-color:#1c1918;color:var(--ink);font-family:Outfit,sans-serif}
+body.video,body.video .stage{background:transparent}
+body.video .home,body.video .loader{display:none}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background-color:#1c1918}
+.home{position:absolute;left:0;top:0;width:1920px;height:1080px;background-color:#1c1918;background-image:radial-gradient(ellipse 1500px 950px at 1500px 90px,#3d3532 0%,#2a2523 45%,#1c1918 100%);opacity:0;transition:opacity .8s}
+.home.on{opacity:1}
+.back{position:absolute;left:0;top:0;width:1920px;height:1080px;background-size:cover;background-position:center;opacity:0;transition:opacity 2s ease}
+.back.on{opacity:1}
+.back.kb1{animation:kb1 32s linear forwards}.back.kb2{animation:kb2 32s linear forwards}
+.back.kb3{animation:kb3 32s linear forwards}.back.kb4{animation:kb4 32s linear forwards}
+@keyframes kb1{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-40px,-20px)}}
+@keyframes kb2{from{transform:scale(1.12) translate(40px,20px)}to{transform:scale(1) translate(0,0)}}
+@keyframes kb3{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(45px,-25px)}}
+@keyframes kb4{from{transform:scale(1.12) translate(-45px,25px)}to{transform:scale(1) translate(0,0)}}
+.veil{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;transition:opacity 2s ease;
+ background-image:linear-gradient(to top,rgba(24,20,19,.88) 0%,rgba(24,20,19,.62) 30%,rgba(24,20,19,.18) 55%,rgba(24,20,19,.10) 70%,rgba(24,20,19,.35) 100%),radial-gradient(ellipse 1100px 650px at 0 0,rgba(24,20,19,.72),rgba(24,20,19,0) 75%)}
+.veil.on{opacity:1}
+/* the screensaver: only the backdrop, or without one a slowly drifting gradient */
+.aurora{position:absolute;left:-480px;top:-270px;width:2880px;height:1620px;opacity:0;transition:opacity 2s;
+ background-image:radial-gradient(ellipse 900px 600px at 30% 35%,rgba(150,110,140,.55),rgba(0,0,0,0) 70%),radial-gradient(ellipse 800px 700px at 70% 65%,rgba(90,120,140,.5),rgba(0,0,0,0) 70%),radial-gradient(ellipse 700px 500px at 55% 25%,rgba(170,140,100,.4),rgba(0,0,0,0) 70%)}
+body.saver .aurora.on{opacity:1;animation:deriva 90s ease-in-out infinite alternate}
+@keyframes deriva{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-260px,140px) rotate(8deg)}100%{transform:translate(200px,-120px) rotate(-6deg)}}
+body.saver .top,body.saver .focusname,body.saver .focushint,body.saver .dock,body.saver .row2,body.saver .glow,body.saver .toast{opacity:0;transition:opacity 1.5s}
+body.saver .veil.on{opacity:.35}
+.top,.focusname,.focushint,.dock,.row2{transition:opacity .6s}
+.caption{position:absolute;left:112px;top:1036px;font-size:21px;color:var(--quiet);opacity:0;transition:opacity 1.5s;white-space:nowrap}
+.caption.on{opacity:.9}
+.glow{position:absolute;width:1100px;height:700px;right:-200px;top:-260px;border-radius:50%;background-color:transparent;background-image:radial-gradient(closest-side,var(--tint,#d9b8a3),rgba(27,29,38,0));opacity:.16}
+.top{position:absolute;left:110px;top:90px;right:110px;display:flex;justify-content:space-between;align-items:flex-start}
+.hello{font-size:44px;font-weight:300;color:var(--quiet)}
+.clock{font-size:150px;font-weight:200;line-height:1;letter-spacing:-.03em}
+.date{font-size:34px;font-weight:300;color:var(--quiet);margin-top:8px}
+.wx{text-align:right;font-size:34px;font-weight:300;min-width:420px}
+.wx b{display:block;font-size:84px;font-weight:200;line-height:1}
+.wx span{color:var(--quiet);font-size:28px}
+.focusname{position:absolute;left:110px;top:520px;font-size:64px;font-weight:700;letter-spacing:-.02em}
+.focushint{position:absolute;left:112px;top:600px;font-size:28px;color:var(--quiet)}
+.dock{position:absolute;left:90px;right:90px;top:680px;display:grid;grid-template-columns:repeat(5,1fr);gap:34px;padding:22px;border-radius:40px;background:rgba(255,255,255,.10)}
+.row2{position:absolute;left:100px;right:100px;top:950px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.tile{height:210px;border-radius:30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:24px 28px;font-size:36px;font-weight:700;letter-spacing:-.01em;background:var(--c);color:#fff;transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s}
+.tile svg{width:84px;height:84px;fill:currentColor;opacity:.95}
+.initial{display:flex;align-items:center;justify-content:center;font-weight:700;border-radius:22px;background-color:rgba(0,0,0,.25)}
+.tile .initial{width:96px;height:96px;font-size:52px}
+.chip .initial{width:44px;height:44px;font-size:26px;border-radius:10px}
+.tile img{width:96px;height:96px;padding:8px;border-radius:22px;object-fit:contain;background-color:#2f2a28}
+.tile.f{transform:translateY(-16px) scale(1.07);box-shadow:0 0 0 6px var(--ink),0 30px 60px rgba(0,0,0,.5)}
+.chip{height:72px;padding:0 22px;border-radius:36px;display:flex;align-items:center;gap:12px;font-size:25px;background:rgba(40,35,33,.72);color:var(--ink);white-space:nowrap;transition:background .2s,transform .2s}
+.chip svg{width:30px;height:30px;fill:currentColor}
+.chip img{width:44px;height:44px;padding:3px;border-radius:10px;object-fit:contain;background-color:#2f2a28}
+.chip.f{background:var(--ink);color:#121110;transform:scale(1.06)}
+.chip i{font-style:normal;color:var(--quiet)}
+.chip.f i{color:#3a4160}
+.missing{opacity:.45}
+.toast{position:absolute;left:50%;top:430px;transform:translateX(-50%);padding:20px 40px;border-radius:40px;background:rgba(0,0,0,.6);font-size:30px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.toast.on{opacity:1}
+.loader{position:absolute;left:0;top:0;width:1920px;height:1080px;background-color:#1a1716;display:flex;align-items:center;justify-content:center;transition:opacity .9s}
+.loader.off{opacity:0}
+.mark{text-align:center}
+.mono{width:260px;height:260px;margin:0 auto 40px;border-radius:50%;border:3px solid var(--amber);display:flex;align-items:center;justify-content:center;color:var(--amber);animation:breathe 2.4s ease-in-out infinite}
+.mono svg{width:130px;height:130px}
+.welcome{font-size:56px;font-weight:300;letter-spacing:.01em}
+.bulbs{display:flex;gap:26px;justify-content:center;margin-top:46px}
+.bulbs span{width:16px;height:16px;border-radius:50%;background:var(--amber);opacity:.15;animation:bulb 1.2s infinite}
+@keyframes breathe{50%{box-shadow:0 0 90px rgba(217,184,163,.35)}}
+@keyframes bulb{30%{opacity:1}}
+.diag{position:absolute;left:60px;top:60px;width:1800px;height:960px;background-color:#24201f;border-radius:30px;padding:40px 50px;font-size:22px;line-height:1.45;overflow-y:auto;display:none;white-space:pre;font-family:monospace;color:#d8d4cf}
+.diag.on{display:block}
+.chart{position:absolute;left:0;top:0;width:1920px;height:1080px;background-color:#000;display:none;flex-wrap:wrap;align-content:flex-start;gap:24px;padding:60px 80px}
+.chart.on{display:flex}
+.chart div{width:400px;height:200px;border-radius:16px;display:flex;align-items:flex-end;padding:14px 18px;font:24px monospace;color:#fff;text-shadow:0 0 4px #000,0 0 2px #000}
+.chart p{width:100%;margin:0 0 10px;font-size:28px;color:#fff}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="home" id="home">
+    <div class="back" id="backA"></div><div class="back" id="backB"></div><div class="veil" id="veil"></div>
+    <div class="aurora" id="aurora"></div>
+    <div class="glow" id="glow"></div>
+    <div class="caption" id="caption"></div>
+    <div class="top">
+      <div><div class="hello" id="hello"></div><div class="clock" id="clock">--:--</div><div class="date" id="date"></div></div>
+      <div class="wx" id="wx"></div>
+    </div>
+    <div class="focusname" id="fname"></div>
+    <div class="focushint" id="fhint"></div>
+    <div class="toast" id="toast"></div>
+    <div class="dock" id="dock"></div>
+    <div class="row2" id="row2"></div>
+  </div>
+  <div class="loader" id="loader"><div class="mark"><div class="mono"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 32 12l22 18"/><path d="M16 26v24h32V26"/><path d="M27 50V38h10v12"/></svg></div><div class="welcome" id="welcome"></div><div class="bulbs"><span></span><span style="animation-delay:.2s"></span><span style="animation-delay:.4s"></span><span style="animation-delay:.6s"></span><span style="animation-delay:.8s"></span></div></div></div>
+  <div class="diag" id="diag"></div>
+  <div class="chart" id="chart"></div>
+</div>
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script src="js/config.example.js"></script>
+<script src="js/config.local.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

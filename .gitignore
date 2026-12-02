@@ -1,0 +1,5 @@
+# Your settings (city, apps, Jellyfin server and token): never committed
+src/js/config.local.js
+# Built packages
+dist/
+*.wgt

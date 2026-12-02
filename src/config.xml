@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tizen Home Launcher: a home screen for Samsung Tizen TVs. Public privileges only: no partner certificate. -->
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://github.com/tizen-home-launcher" version="1.0.0" viewmodes="maximized">
+    <tizen:application id="TizHomeLn1.Launcher" package="TizHomeLn1" required_version="6.0"/>
+    <tizen:profile name="tv-samsung"/>
+    <name>Home</name>
+    <icon src="icon.png"/>
+    <content src="index.html"/>
+    <feature name="http://tizen.org/feature/screen.size.all"/>
+
+    <!-- Open the installed apps: public -->
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    <!-- Read the installed apps' ids, names and icons: public -->
+    <tizen:privilege name="http://tizen.org/privilege/application.info"/>
+    <!-- Live TV and HDMI in a full-screen TV window (tizen.tvwindow.setSource): public -->
+    <tizen:privilege name="http://tizen.org/privilege/tv.window"/>
+    <!-- The remote's colour buttons: public -->
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <!-- The weather (Open-Meteo) and your own Jellyfin server -->
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <access origin="https://api.open-meteo.com" subdomains="false"/>
+    <!-- Your Jellyfin server lives at an address only you know: allow it here, e.g.
+         <access origin="http://jellyfin.local:8096" subdomains="false"/> -->
+
+    <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable"
+                   encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
